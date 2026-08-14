@@ -1,19 +1,14 @@
 # Employee Management System (EMS)
 
-A simple Full-stack portfolio project demonstrating basic use of:
-
-- React + TypeScript frontend
-- Node.js + Express backend API design
-- JWT authentication + Role-Based Access Control
-- MongoDB + Mongoose
-- Simple, production-like structure (no heavy frameworks)
+A full-stack portfolio project: employee records, leave requests/approvals, an audit log, and a dashboard, behind JWT auth with role-based access control. Hosted as a public demo where every visitor gets their own isolated, auto-expiring copy of the data — see [Per-Visitor Sessions](#per-visitor-sessions) below.
 
 ## Tech Stack
 
 - Frontend: React (Vite), TypeScript, React Router, Fetch API
 - Backend: Node.js, Express, TypeScript, JWT, bcrypt
-- DB: MongoDB (Mongoose)
+- DB: MongoDB (Mongoose), with TTL-indexed per-session data isolation
 - Tests: Vitest + Supertest, in-memory MongoDB (`mongodb-memory-server`)
+- CI/CD: GitHub Actions (test + build on every push, auto-deploy client to GitHub Pages)
 
 ## Setup
 
@@ -29,7 +24,7 @@ Create `server/.env`:
 ```
 MONGODB_URI=mongodb://127.0.0.1:27017/ems
 JWT_SECRET=change_me
-PORT=4000
+PORT=4001
 CLIENT_ORIGIN=http://localhost:5173
 SESSION_COOKIE_NAME=ems_session
 SESSION_TTL_HOURS=4
@@ -64,7 +59,13 @@ Server integration tests (Vitest + Supertest, against an in-memory MongoDB — n
 npm test --workspace server
 ```
 
-Covers session isolation (the highest-risk area: two visitors never see or mutate each other's data, cross-session tokens are rejected), role-based access control, employee CRUD, and the leave request/approval flow.
+Covers session isolation (the highest-risk area: two visitors never see or mutate each other's data, cross-session tokens are rejected), role-based access control, employee CRUD, and the leave request/approval flow. Runs in CI on every push and pull request (`.github/workflows/ci.yml`).
+
+## Deploying (free tier)
+
+- **Client → GitHub Pages.** Push to `main` and `.github/workflows/deploy-client.yml` builds and publishes `client/` automatically. Requires, once: enable Pages with source "GitHub Actions" in repo Settings → Pages, and set a repo variable `VITE_API_URL` (Settings → Secrets and variables → Actions → Variables) pointing at your deployed API.
+- **API → Render.** `render.yaml` at the repo root is a Render Blueprint — "New +" → "Blueprint" in the Render dashboard, point it at this repo, and set the `MONGODB_URI`, `JWT_SECRET`, `REFRESH_JWT_SECRET`, and `CLIENT_ORIGIN` (your GitHub Pages URL) env vars when prompted.
+- **Database → MongoDB Atlas.** Free M0 cluster, add a database user, allow network access from anywhere (`0.0.0.0/0`, Render's IPs aren't static on the free tier), and use the resulting connection string as `MONGODB_URI`.
 
 ## Per-Visitor Sessions
 
