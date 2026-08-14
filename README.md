@@ -1,5 +1,7 @@
 # Employee Management System (EMS)
 
+**Live demo:** [sam-stokes.github.io/employee-management-system](https://sam-stokes.github.io/employee-management-system/)
+
 A full-stack portfolio project: employee records, leave requests/approvals, an audit log, and a dashboard, behind JWT auth with role-based access control. Hosted as a public demo where every visitor gets their own isolated, auto-expiring copy of the data — see [Per-Visitor Sessions](#per-visitor-sessions) below.
 
 ## Tech Stack
