@@ -1,0 +1,174 @@
+.loginCard {
+  width: 100%;
+  max-width: 520px;
+}
+
+.loginTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.mutedText {
+  color: #6b7280;
+}
+
+.text12 {
+  font-size: 12px;
+}
+
+.text13 {
+  font-size: 13px;
+}
+
+.text18 {
+  font-size: 18px;
+}
+
+.font700 {
+  font-weight: 700;
+}
+
+.font800 {
+  font-weight: 800;
+}
+
+.sectionHeading {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.iconHeading {
+  font-weight: 800;
+  display: grid;
+  grid-auto-flow: column;
+  gap: 8px;
+  justify-content: start;
+  align-items: center;
+}
+
+.activityRow {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.dashboardCardHeader {
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filtersGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  align-items: end;
+}
+
+.paginationBar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboardHeader {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboardTitle {
+  display: grid;
+  gap: 4px;
+}
+
+.dashboardTitle h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.dashboardTitle p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.statCard {
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfbff 100%);
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+
+.statTop {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.statLabel {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.statValue {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.statIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #e0e7ff;
+}
+
+.statIcon.statIcon--green {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.statIcon.statIcon--yellow {
+  background: #fef3c7;
+  color: #92400e;
+  border-color: #fcd34d;
+}
+
+@media (max-width: 920px) {
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .filtersGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .paginationBar {
+    grid-template-columns: 1fr;
+  }
+}

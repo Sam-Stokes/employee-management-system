@@ -1,0 +1,38 @@
+:root {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji";
+  color: #111827;
+  background:
+    radial-gradient(
+      1200px 600px at 20% 0%,
+      #eef2ff 0%,
+      rgba(238, 242, 255, 0) 60%
+    ),
+    radial-gradient(
+      900px 500px at 90% 10%,
+      #ecfeff 0%,
+      rgba(236, 254, 255, 0) 55%
+    ),
+    #f9fafb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
