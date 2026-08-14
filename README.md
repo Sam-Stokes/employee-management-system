@@ -68,6 +68,7 @@ Covers session isolation (the highest-risk area: two visitors never see or mutat
 - **Client → GitHub Pages.** Push to `main` and `.github/workflows/deploy-client.yml` builds and publishes `client/` automatically. Requires, once: enable Pages with source "GitHub Actions" in repo Settings → Pages, and set a repo variable `VITE_API_URL` (Settings → Secrets and variables → Actions → Variables) pointing at your deployed API.
 - **API → Render.** `render.yaml` at the repo root is a Render Blueprint — "New +" → "Blueprint" in the Render dashboard, point it at this repo, and set the `MONGODB_URI`, `JWT_SECRET`, `REFRESH_JWT_SECRET`, and `CLIENT_ORIGIN` (your GitHub Pages URL) env vars when prompted.
 - **Database → MongoDB Atlas.** Free M0 cluster, add a database user, allow network access from anywhere (`0.0.0.0/0`, Render's IPs aren't static on the free tier), and use the resulting connection string as `MONGODB_URI`.
+- **Keeping the API warm.** Render's free tier sleeps a service after 15 min idle (30-50s cold start on the next request) — bad for a portfolio link. `.github/workflows/keep-alive.yml` pings `${VITE_API_URL}/health` every 10 minutes via a scheduled Action (free — public repos get unlimited Actions minutes), so it never idles long enough to sleep. This keeps the service running ~24/7, which sits just under Render's 750 free instance-hours/month for a single service — don't add more always-on services on the same account without checking the math.
 
 ## Per-Visitor Sessions
 
