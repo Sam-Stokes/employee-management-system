@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ems-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: REFRESH_JWT_SECRET
+        sync: false
+      - key: CLIENT_ORIGIN
+        sync: false
