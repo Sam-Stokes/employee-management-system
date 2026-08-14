@@ -2,9 +2,9 @@ services:
   - type: web
     name: ems-api
     runtime: node
-    rootDir: server
-    buildCommand: npm install && npm run build
-    startCommand: npm start
+    buildCommand: npm install && npm run build --workspace server
+    startCommand: npm start --workspace server
+    healthCheckPath: /health
     envVars:
       - key: NODE_ENV
         value: production
