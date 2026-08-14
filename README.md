@@ -13,6 +13,7 @@ A simple Full-stack portfolio project demonstrating basic use of:
 - Frontend: React (Vite), TypeScript, React Router, Fetch API
 - Backend: Node.js, Express, TypeScript, JWT, bcrypt
 - DB: MongoDB (Mongoose)
+- Tests: Vitest + Supertest, in-memory MongoDB (`mongodb-memory-server`)
 
 ## Setup
 
@@ -54,6 +55,16 @@ npm run dev
 
 - API: `http://localhost:4001`
 - Web: `http://localhost:5173`
+
+## Testing
+
+Server integration tests (Vitest + Supertest, against an in-memory MongoDB — no running Mongo instance needed):
+
+```
+npm test --workspace server
+```
+
+Covers session isolation (the highest-risk area: two visitors never see or mutate each other's data, cross-session tokens are rejected), role-based access control, employee CRUD, and the leave request/approval flow.
 
 ## Per-Visitor Sessions
 
