@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { TopNav } from "../components/topNav";
 import { useAuth } from "../context/authContext";
@@ -47,6 +47,16 @@ export const DashboardPage = () => {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
+  const departmentCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const e of employees) {
+      counts.set(e.department, (counts.get(e.department) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  }, [employees]);
+
+  const maxDepartmentCount = Math.max(1, ...departmentCounts.map((d) => d[1]));
+
   useEffect(() => {
     const run = async () => {
       if (!token || !user) return;
@@ -77,7 +87,12 @@ export const DashboardPage = () => {
   }, [token, user]);
 
   const content = () => {
-    if (isLoading) return <div className="card">Loading…</div>;
+    if (isLoading)
+      return (
+        <div className="card">
+          <div className="loadingState">Loading dashboard…</div>
+        </div>
+      );
     if (error) return <div className="error">{error}</div>;
 
     if (user?.role === "employee") {
@@ -274,33 +289,67 @@ export const DashboardPage = () => {
           </div>
         </div>
 
-        <div className="card">
-          <div className="dashboardCardHeader">
+        <div className="bentoRow">
+          <div className="card">
             <div className="stack stack--gap6">
-              <div className="font800">Recent activity</div>
-              <div className="mutedText text13">Audit log of key actions.</div>
+              <div className="font800">Headcount by department</div>
+              <div className="mutedText text13">
+                Active and inactive employees, grouped by department.
+              </div>
             </div>
-            <Link to="/activity" className="text13">
-              View all
-            </Link>
+
+            {departmentCounts.length === 0 ? (
+              <div className="emptyState">No employees yet.</div>
+            ) : (
+              <div className="deptChart stack--mt10">
+                {departmentCounts.map(([department, count]) => (
+                  <div key={department} className="deptChartRow">
+                    <div className="deptChartLabel">{department}</div>
+                    <div className="deptChartTrack">
+                      <div
+                        className="deptChartBar"
+                        style={{
+                          width: `${(count / maxDepartmentCount) * 100}%`,
+                        }}
+                      />
+                    </div>
+                    <div className="deptChartCount">{count}</div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
-          <div className="stack stack--gap8 stack--mt10">
-            {activity.length === 0 ? (
-              <div className="mutedText">No activity yet.</div>
-            ) : (
-              activity.slice(0, 6).map((a) => (
-                <div key={a._id} className="activityRow">
-                  <div className="mutedText text13">
-                    {new Date(a.createdAt).toLocaleString()}
+          <div className="card">
+            <div className="dashboardCardHeader">
+              <div className="stack stack--gap6">
+                <div className="font800">Recent activity</div>
+                <div className="mutedText text13">Audit log.</div>
+              </div>
+              <Link to="/activity" className="text13">
+                View all
+              </Link>
+            </div>
+
+            <div className="stack stack--gap8 stack--mt10">
+              {activity.length === 0 ? (
+                <div className="emptyState">No activity yet.</div>
+              ) : (
+                activity.slice(0, 4).map((a) => (
+                  <div key={a._id} className="activityRow activityRow--compact">
+                    <div className="mutedText text13">
+                      {new Date(a.createdAt).toLocaleString()}
+                    </div>
+                    <div className="stack stack--gap4">
+                      <div className="font700">{a.summary}</div>
+                      <div className="mutedText text12">
+                        Actor: {a.actorRole}
+                      </div>
+                    </div>
                   </div>
-                  <div className="stack stack--gap4">
-                    <div className="font700">{a.summary}</div>
-                    <div className="mutedText text12">Actor: {a.actorRole}</div>
-                  </div>
-                </div>
-              ))
-            )}
+                ))
+              )}
+            </div>
           </div>
         </div>
 

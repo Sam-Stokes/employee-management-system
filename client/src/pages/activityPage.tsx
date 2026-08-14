@@ -62,11 +62,11 @@ export const ActivityPage = () => {
 
           {error && <div className="error">{error}</div>}
           {isLoading ? (
-            <div>Loading…</div>
+            <div className="loadingState">Loading activity…</div>
           ) : (
             <div className="stack stack--gap12 stack--mt10">
               {grouped.length === 0 ? (
-                <div className="mutedText">No activity yet.</div>
+                <div className="emptyState">No activity yet.</div>
               ) : (
                 grouped.map(([day, list]) => (
                   <div key={day} className="stack stack--gap8">

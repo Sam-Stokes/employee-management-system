@@ -177,7 +177,7 @@ export const EmployeeListPage = () => {
           {success && <div className="success">{success}</div>}
 
           {isLoading ? (
-            <div>Loading…</div>
+            <div className="loadingState">Loading employees…</div>
           ) : (
             <div className="stack stack--gap12">
               <div className="paginationBar">
@@ -246,7 +246,7 @@ export const EmployeeListPage = () => {
                   <tbody>
                     {employees.length === 0 ? (
                       <tr>
-                        <td colSpan={7} className="mutedText">
+                        <td colSpan={7} className="emptyState">
                           No employees found.
                         </td>
                       </tr>
