@@ -1,0 +1,68 @@
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px;
+  align-content: start;
+  align-items: start;
+}
+
+.container.container--stack12 {
+  display: grid;
+  gap: 12px;
+}
+
+.container.container--center {
+  display: grid;
+  place-items: center;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stack {
+  display: grid;
+}
+
+.stack.stack--gap4 {
+  gap: 4px;
+}
+
+.stack.stack--gap6 {
+  gap: 6px;
+}
+
+.stack.stack--gap8 {
+  gap: 8px;
+}
+
+.stack.stack--gap12 {
+  gap: 12px;
+}
+
+.stack.stack--mt10 {
+  margin-top: 10px;
+}
+
+.rowActions {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 8px;
+}
+
+.rowActions.rowActions--start {
+  justify-content: start;
+}
+
+.rowActions.rowActions--end {
+  justify-content: end;
+}
