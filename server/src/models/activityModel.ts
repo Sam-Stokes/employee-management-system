@@ -9,6 +9,7 @@ export type ActivityAction =
 
 const activitySchema = new mongoose.Schema(
   {
+    sessionId: { type: String, required: true, index: true },
     action: {
       type: String,
       required: true,
@@ -30,9 +31,12 @@ const activitySchema = new mongoose.Schema(
     targetId: { type: mongoose.Schema.Types.ObjectId, required: true },
     summary: { type: String, required: true, trim: true },
     metadata: { type: Object, required: false },
+    expiresAt: { type: Date, required: true },
   },
   { timestamps: true },
 );
+
+activitySchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 export type Activity = InferSchemaType<typeof activitySchema>;
 

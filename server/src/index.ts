@@ -9,6 +9,7 @@ import { employeeRoutes } from "./routes/employeeRoutes.js";
 import { leaveRoutes } from "./routes/leaveRoutes.js";
 import { activityRoutes } from "./routes/activityRoutes.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorMiddleware.js";
+import { sessionMiddleware } from "./middleware/sessionMiddleware.js";
 import type { Request, Response } from "express";
 
 const app = express();
@@ -48,6 +49,8 @@ app.get("/health", (req: Request, res: Response) => {
   void req;
   res.json({ ok: true });
 });
+
+app.use(sessionMiddleware);
 
 app.use("/auth", authRoutes);
 app.use("/employees", employeeRoutes);

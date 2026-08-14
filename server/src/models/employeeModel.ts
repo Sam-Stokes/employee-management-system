@@ -5,12 +5,12 @@ import mongoose, {
 
 const employeeSchema = new mongoose.Schema(
   {
+    sessionId: { type: String, required: true },
     firstName: { type: String, required: true, trim: true },
     lastName: { type: String, required: true, trim: true },
     email: {
       type: String,
       required: true,
-      unique: true,
       trim: true,
       lowercase: true,
     },
@@ -27,9 +27,13 @@ const employeeSchema = new mongoose.Schema(
     },
     separationReason: { type: String, required: false, trim: true },
     lastDay: { type: Date, required: false },
+    expiresAt: { type: Date, required: true },
   },
   { timestamps: true },
 );
+
+employeeSchema.index({ sessionId: 1, email: 1 }, { unique: true });
+employeeSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 export type Employee = InferSchemaType<typeof employeeSchema>;
 

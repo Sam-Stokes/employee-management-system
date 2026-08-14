@@ -30,6 +30,8 @@ MONGODB_URI=mongodb://127.0.0.1:27017/ems
 JWT_SECRET=change_me
 PORT=4000
 CLIENT_ORIGIN=http://localhost:5173
+SESSION_COOKIE_NAME=ems_session
+SESSION_TTL_HOURS=4
 ```
 
 ### 3) Install dependencies
@@ -52,6 +54,10 @@ npm run dev
 
 - API: `http://localhost:4001`
 - Web: `http://localhost:5173`
+
+## Per-Visitor Sessions
+
+Every browser gets its own isolated, auto-seeded copy of the demo data on first request, tracked via an `ems_session` cookie. Data is never shared between visitors, and each session self-expires (MongoDB TTL, default 4h idle) and reseeds transparently on the next visit — no reset button, no cron job.
 
 ## Demo Credentials
 

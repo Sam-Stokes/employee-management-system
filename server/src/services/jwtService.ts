@@ -6,12 +6,14 @@ export type AuthTokenPayload = {
   sub: string;
   role: UserRole;
   employeeId?: string;
+  sessionId: string;
 };
 
 export type RefreshTokenPayload = {
   sub: string;
   role: UserRole;
   employeeId?: string;
+  sessionId: string;
 };
 
 export const jwtService = {

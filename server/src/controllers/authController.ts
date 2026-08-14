@@ -23,7 +23,7 @@ export const authController = {
     }
 
     const email = parsed.data.email.toLowerCase();
-    const user = await userModel.findOne({ email });
+    const user = await userModel.findOne({ email, sessionId: req.sessionId });
     if (!user) {
       res.status(401).json({ message: "Invalid email or password" });
       return;
@@ -42,12 +42,14 @@ export const authController = {
       sub: user._id.toString(),
       role: user.role,
       employeeId: user.employeeId?.toString(),
+      sessionId: req.sessionId,
     });
 
     const refreshToken = jwtService.signRefresh({
       sub: user._id.toString(),
       role: user.role,
       employeeId: user.employeeId?.toString(),
+      sessionId: req.sessionId,
     });
 
     res.cookie(env.refreshCookieName, refreshToken, {
@@ -75,8 +77,7 @@ export const authController = {
       return;
     }
 
-    const token = (req as Request & { cookies?: Record<string, string> })
-      .cookies?.[env.refreshCookieName];
+    const token = req.cookies?.[env.refreshCookieName];
     if (!token) {
       res.status(401).json({ message: "Missing refresh token" });
       return;
@@ -84,10 +85,15 @@ export const authController = {
 
     try {
       const payload = jwtService.verifyRefresh(token);
+      if (payload.sessionId !== req.sessionId) {
+        res.status(401).json({ message: "Session mismatch" });
+        return;
+      }
       const accessToken = jwtService.signAccess({
         sub: payload.sub,
         role: payload.role,
         employeeId: payload.employeeId,
+        sessionId: req.sessionId,
       });
       res.json({ token: accessToken });
     } catch {

@@ -14,7 +14,10 @@ export const activityController = {
     const limit =
       typeof limitRaw === "string" ? Math.min(Number(limitRaw) || 50, 200) : 50;
 
-    const items = await activityModel.find().sort({ createdAt: -1 }).limit(limit);
+    const items = await activityModel
+      .find({ sessionId: req.sessionId })
+      .sort({ createdAt: -1 })
+      .limit(limit);
     res.json(items);
   },
 };

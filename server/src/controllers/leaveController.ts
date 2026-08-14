@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { AuthedRequest } from "../middleware/authMiddleware.js";
 import { leaveModel } from "../models/leaveModel.js";
 import { activityService } from "../services/activityService.js";
+import { getExpiresAt } from "../utils/sessionTtl.js";
 
 const createLeaveSchema = z.object({
   startDate: z.string().min(1),
@@ -26,7 +27,7 @@ export const leaveController = {
       }
 
       const leaves = await leaveModel
-        .find({ employeeId })
+        .find({ employeeId, sessionId: req.sessionId })
         .sort({ createdAt: -1 })
         .populate("employeeId");
 
@@ -35,7 +36,7 @@ export const leaveController = {
     }
 
     const leaves = await leaveModel
-      .find()
+      .find({ sessionId: req.sessionId })
       .sort({ createdAt: -1 })
       .populate("employeeId");
     res.json(leaves);
@@ -63,6 +64,8 @@ export const leaveController = {
     }
 
     const leave = await leaveModel.create({
+      sessionId: req.sessionId,
+      expiresAt: getExpiresAt(),
       employeeId,
       requestedByUserId: req.auth!.sub,
       startDate: new Date(parsed.data.startDate),
@@ -73,6 +76,7 @@ export const leaveController = {
 
     await activityService.log({
       auth: req.auth!,
+      sessionId: req.sessionId,
       action: "leave_requested",
       targetType: "leave",
       targetId: String(leave._id),
@@ -102,7 +106,10 @@ export const leaveController = {
       return;
     }
 
-    const leave = await leaveModel.findById(req.params.id);
+    const leave = await leaveModel.findOne({
+      _id: req.params.id,
+      sessionId: req.sessionId,
+    });
     if (!leave) {
       res.status(404).json({ message: "Leave not found" });
       return;
@@ -115,6 +122,7 @@ export const leaveController = {
 
     await activityService.log({
       auth: req.auth!,
+      sessionId: req.sessionId,
       action: "leave_decided",
       targetType: "leave",
       targetId: String(leave._id),
