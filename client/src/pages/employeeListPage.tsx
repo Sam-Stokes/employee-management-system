@@ -5,6 +5,7 @@ import { useAuth } from "../context/authContext";
 import { employeeService } from "../services/employeeService";
 import type { Employee } from "../types/employeeTypes";
 import { X } from "lucide-react";
+import { downloadCsv } from "../utils/csv";
 
 const emptyEmployee = {
   firstName: "",
@@ -86,6 +87,30 @@ export const EmployeeListPage = () => {
   const canCreate = user?.role === "admin" || user?.role === "hr";
   const canTerminate = user?.role === "admin";
 
+  const exportCsv = async () => {
+    if (!token) return;
+    setError(null);
+
+    try {
+      const all = await employeeService.list(token);
+      downloadCsv(
+        `employees-${new Date().toISOString().slice(0, 10)}.csv`,
+        all,
+        [
+          { key: "firstName", label: "First name" },
+          { key: "lastName", label: "Last name" },
+          { key: "email", label: "Email" },
+          { key: "department", label: "Department" },
+          { key: "title", label: "Title" },
+          { key: "startDate", label: "Start date" },
+          { key: "employmentStatus", label: "Status" },
+        ],
+      );
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Export failed");
+    }
+  };
+
   const formatDate = (iso?: string) => {
     if (!iso) return "";
     const s = iso.slice(0, 10);
@@ -160,6 +185,17 @@ export const EmployeeListPage = () => {
                   {total} results · Page {page} of {totalPages}
                 </div>
                 <div className="rowActions rowActions--end">
+                  {canCreate && (
+                    <button
+                      type="button"
+                      className="secondary"
+                      onClick={() => {
+                        void exportCsv();
+                      }}
+                    >
+                      Export CSV
+                    </button>
+                  )}
                   <select
                     value={limit}
                     onChange={(e: React.ChangeEvent<HTMLSelectElement>) => {
