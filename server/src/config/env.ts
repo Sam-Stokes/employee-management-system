@@ -1,0 +1,44 @@
+import dotenv from "dotenv";
+
+dotenv.config();
+
+const nodeEnv = process.env.NODE_ENV ?? "development";
+const isProd = nodeEnv === "production";
+
+const getEnv = (key: string) => {
+  return process.env[key];
+};
+
+const requireEnv = (key: string) => {
+  const value = getEnv(key);
+  if (!value) throw new Error(`Missing required environment variable: ${key}`);
+  return value;
+};
+
+const numberEnv = (key: string, fallback: number) => {
+  const raw = getEnv(key);
+  if (!raw) return fallback;
+  const n = Number(raw);
+  if (!Number.isFinite(n))
+    throw new Error(`Invalid number for environment variable: ${key}`);
+  return n;
+};
+
+const stringEnv = (key: string, fallback: string) => {
+  const raw = getEnv(key);
+  if (raw) return raw;
+  if (isProd) return requireEnv(key);
+  return fallback;
+};
+
+export const env = {
+  nodeEnv,
+  mongoDbUri: stringEnv("MONGODB_URI", "mongodb://127.0.0.1:27017/ems"),
+  jwtSecret: stringEnv("JWT_SECRET", "change_me"),
+  refreshJwtSecret: stringEnv("REFRESH_JWT_SECRET", "change_me_refresh"),
+  accessTokenExpiresIn: stringEnv("ACCESS_TOKEN_EXPIRES_IN", "15m"),
+  refreshTokenExpiresIn: stringEnv("REFRESH_TOKEN_EXPIRES_IN", "7d"),
+  refreshCookieName: stringEnv("REFRESH_COOKIE_NAME", "ems_refresh"),
+  port: isProd ? numberEnv("PORT", 0) : numberEnv("PORT", 4001),
+  clientOrigin: stringEnv("CLIENT_ORIGIN", "http://localhost:5173"),
+};
