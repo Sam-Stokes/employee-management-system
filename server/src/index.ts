@@ -4,6 +4,7 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import { env } from "./config/env.js";
 import { connectDb } from "./config/db.js";
+import { authRoutes } from "./routes/authRoutes.js";
 import { errorHandler, notFoundHandler } from "./middleware/errorMiddleware.js";
 import type { Request, Response } from "express";
 
@@ -44,6 +45,8 @@ app.get("/health", (req: Request, res: Response) => {
   void req;
   res.json({ ok: true });
 });
+
+app.use("/auth", authRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
