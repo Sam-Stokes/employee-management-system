@@ -1,27 +1,143 @@
 :root {
-  font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    Segoe UI,
-    Roboto,
-    Helvetica,
-    Arial,
-    "Apple Color Emoji",
-    "Segoe UI Emoji";
-  color: #111827;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono:
+    ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Consolas,
+    monospace;
+
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #eef1f4;
+  --surface-inset: #f8f9fb;
+  --border: #e3e6ea;
+  --border-strong: #cbd0d8;
+  --text: #14171c;
+  --text-muted: #636b78;
+  --text-faint: #9aa1ac;
+
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-tint: #f0fdfa;
+  --accent-border: #99f6e4;
+  --on-accent: #ffffff;
+
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #991b1b;
+
+  --success: #16a34a;
+  --success-bg: #f0fdf4;
+  --success-border: #bbf7d0;
+  --success-text: #166534;
+
+  --warning: #d97706;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-text: #92400e;
+
+  --radius-sm: 8px;
+  --radius-lg: 12px;
+  --radius-full: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(20, 23, 28, 0.06);
+  --shadow-md: 0 8px 24px rgba(20, 23, 28, 0.08);
+  --shadow-lg: 0 24px 64px rgba(20, 23, 28, 0.22);
+
+  color-scheme: light;
+  font-family: var(--font-sans);
+  color: var(--text);
   background:
-    radial-gradient(
-      1200px 600px at 20% 0%,
-      #eef2ff 0%,
-      rgba(238, 242, 255, 0) 60%
-    ),
-    radial-gradient(
-      900px 500px at 90% 10%,
-      #ecfeff 0%,
-      rgba(236, 254, 255, 0) 55%
-    ),
-    #f9fafb;
+    radial-gradient(1100px 560px at 18% -5%, rgba(13, 148, 136, 0.08) 0%, rgba(13, 148, 136, 0) 60%),
+    radial-gradient(900px 480px at 92% 8%, rgba(13, 148, 136, 0.05) 0%, rgba(13, 148, 136, 0) 55%),
+    var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0c0f;
+    --surface: #12151a;
+    --surface-2: #1a1e24;
+    --surface-inset: #15181d;
+    --border: #262b32;
+    --border-strong: #383f48;
+    --text: #e7e9ec;
+    --text-muted: #9aa1ac;
+    --text-faint: #6b7280;
+
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-tint: rgba(45, 212, 191, 0.12);
+    --accent-border: rgba(45, 212, 191, 0.4);
+    --on-accent: #042e2a;
+
+    --danger: #f87171;
+    --danger-bg: rgba(248, 113, 113, 0.14);
+    --danger-border: rgba(248, 113, 113, 0.4);
+    --danger-text: #fca5a5;
+
+    --success: #4ade80;
+    --success-bg: rgba(34, 197, 94, 0.14);
+    --success-border: rgba(34, 197, 94, 0.4);
+    --success-text: #86efac;
+
+    --warning: #fbbf24;
+    --warning-bg: rgba(245, 158, 11, 0.14);
+    --warning-border: rgba(245, 158, 11, 0.4);
+    --warning-text: #fcd34d;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+
+    color-scheme: dark;
+    background:
+      radial-gradient(1100px 560px at 18% -5%, rgba(45, 212, 191, 0.05) 0%, rgba(45, 212, 191, 0) 60%),
+      var(--bg);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0a0c0f;
+  --surface: #12151a;
+  --surface-2: #1a1e24;
+  --surface-inset: #15181d;
+  --border: #262b32;
+  --border-strong: #383f48;
+  --text: #e7e9ec;
+  --text-muted: #9aa1ac;
+  --text-faint: #6b7280;
+
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-tint: rgba(45, 212, 191, 0.12);
+  --accent-border: rgba(45, 212, 191, 0.4);
+  --on-accent: #042e2a;
+
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.4);
+  --danger-text: #fca5a5;
+
+  --success: #4ade80;
+  --success-bg: rgba(34, 197, 94, 0.14);
+  --success-border: rgba(34, 197, 94, 0.4);
+  --success-text: #86efac;
+
+  --warning: #fbbf24;
+  --warning-bg: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(245, 158, 11, 0.4);
+  --warning-text: #fcd34d;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+
+  color-scheme: dark;
+  background:
+    radial-gradient(1100px 560px at 18% -5%, rgba(45, 212, 191, 0.05) 0%, rgba(45, 212, 191, 0) 60%),
+    var(--bg);
 }
 
 * {
@@ -30,9 +146,29 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  font-variant-numeric: tabular-nums;
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
   text-decoration: none;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }

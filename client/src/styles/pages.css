@@ -1,15 +1,125 @@
-.loginCard {
-  width: 100%;
-  max-width: 520px;
+.authLayout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
-.loginTitle {
-  font-size: 18px;
+.authBrandPanel {
+  /* fixed brand colors: this panel does not follow light/dark mode */
+  background: #0d9488;
+  color: #ffffff;
+  display: grid;
+  align-content: center;
+  gap: 28px;
+  padding: 48px;
+  min-width: 0;
+}
+
+.authBrandMark {
+  display: grid;
+  grid-auto-flow: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: start;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.authBrandMark span:first-child {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.authHeadline {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  max-width: 22ch;
+}
+
+.authSubtext {
+  font-size: 14px;
+  opacity: 0.85;
+  max-width: 42ch;
+}
+
+.authFeatureList {
+  display: grid;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.authFeature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  font-size: 13px;
+}
+
+.authFeature .authFeatureIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.authFeature strong {
+  display: block;
   font-weight: 700;
 }
 
+.authFeature span {
+  opacity: 0.8;
+}
+
+.authFormPanel {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--bg);
+}
+
+.authThemeToggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+@media (max-width: 880px) {
+  .authLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .authBrandPanel {
+    padding: 32px 24px;
+  }
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 440px;
+}
+
+.loginTitle {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 .mutedText {
-  color: #6b7280;
+  color: var(--text-muted);
 }
 
 .text12 {
@@ -30,6 +140,7 @@
 
 .font800 {
   font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .sectionHeading {
@@ -38,7 +149,7 @@
 }
 
 .iconHeading {
-  font-weight: 800;
+  font-weight: 700;
   display: grid;
   grid-auto-flow: column;
   gap: 8px;
@@ -51,10 +162,15 @@
   grid-template-columns: 160px 1fr;
   gap: 10px;
   align-items: center;
-  padding: 10px;
-  border: 1px solid #e5e7eb;
-  border-radius: 12px;
-  background: #fff;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.activityRow.activityRow--compact {
+  grid-template-columns: 1fr;
+  gap: 4px;
 }
 
 .dashboardCardHeader {
@@ -92,12 +208,13 @@
 
 .dashboardTitle h1 {
   margin: 0;
-  font-size: 18px;
+  font-size: 19px;
+  letter-spacing: -0.01em;
 }
 
 .dashboardTitle p {
   margin: 0;
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -108,13 +225,13 @@
 }
 
 .statCard {
-  border-radius: 12px;
-  border: 1px solid #e5e7eb;
-  background: linear-gradient(180deg, #ffffff 0%, #fbfbff 100%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
   padding: 14px;
   display: grid;
   gap: 10px;
-  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  box-shadow: var(--shadow-sm);
 }
 
 .statTop {
@@ -125,40 +242,91 @@
 }
 
 .statLabel {
-  color: #6b7280;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .statValue {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .statIcon {
   width: 34px;
   height: 34px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   display: grid;
   place-items: center;
-  background: #eef2ff;
-  color: #3730a3;
-  border: 1px solid #e0e7ff;
+  background: var(--accent-tint);
+  color: var(--accent-hover);
+  border: 1px solid var(--accent-border);
 }
 
 .statIcon.statIcon--green {
-  background: #dcfce7;
-  color: #166534;
-  border-color: #86efac;
+  background: var(--success-bg);
+  color: var(--success-text);
+  border-color: var(--success-border);
 }
 
 .statIcon.statIcon--yellow {
-  background: #fef3c7;
-  color: #92400e;
-  border-color: #fcd34d;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  border-color: var(--warning-border);
+}
+
+.bentoRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.deptChart {
+  display: grid;
+  gap: 10px;
+}
+
+.deptChartRow {
+  display: grid;
+  grid-template-columns: 96px 1fr 28px;
+  gap: 10px;
+  align-items: center;
+}
+
+.deptChartLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.deptChartTrack {
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.deptChartBar {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.deptChartCount {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
 }
 
 @media (max-width: 920px) {
   .statsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .bentoRow {
     grid-template-columns: 1fr;
   }
 }

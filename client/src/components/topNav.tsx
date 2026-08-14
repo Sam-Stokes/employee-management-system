@@ -1,8 +1,9 @@
 import React from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "../context/authContext";
 import { activityService } from "../services/activityService";
+import { ThemeToggle } from "./themeToggle";
 
 export const TopNav = () => {
   const { user, logout } = useAuth();
@@ -48,40 +49,81 @@ export const TopNav = () => {
   return (
     <div className="topNav">
       <div className="topNavBrand">
-        <Link to="/">EMS</Link>
-        <div className="badge topNavRole">Role: {user?.role}</div>
+        <Link to="/">
+          <span className="topNavBrandMark" aria-hidden="true">
+            E
+          </span>
+          <span>EMS</span>
+        </Link>
       </div>
 
       <div className="topNavCenter">
         <div className="topNavLinks">
-          <Link to="/">Dashboard</Link>
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) =>
+              isActive ? "topNavLinkActive" : undefined
+            }
+          >
+            Dashboard
+          </NavLink>
           {(user?.role === "admin" || user?.role === "hr") && (
-            <Link to="/employees">Employees</Link>
+            <NavLink
+              to="/employees"
+              className={({ isActive }) =>
+                isActive ? "topNavLinkActive" : undefined
+              }
+            >
+              Employees
+            </NavLink>
           )}
           {(user?.role === "admin" || user?.role === "hr") && (
-            <Link
+            <NavLink
               to="/activity"
               onClick={() => {
                 markActivitySeen();
               }}
-              className="topNavActivityLink"
+              className={({ isActive }) =>
+                isActive
+                  ? "topNavActivityLink topNavLinkActive"
+                  : "topNavActivityLink"
+              }
             >
               Activity
               {unreadCount > 0 && (
                 <span className="badge badge--pending">{unreadCount}</span>
               )}
-            </Link>
+            </NavLink>
           )}
           {user?.role === "employee" && (
-            <Link to="/leave/request">Request Leave</Link>
+            <NavLink
+              to="/leave/request"
+              className={({ isActive }) =>
+                isActive ? "topNavLinkActive" : undefined
+              }
+            >
+              Request Leave
+            </NavLink>
           )}
           {(user?.role === "admin" || user?.role === "hr") && (
-            <Link to="/leave/manage">Manage Leave</Link>
+            <NavLink
+              to="/leave/manage"
+              className={({ isActive }) =>
+                isActive ? "topNavLinkActive" : undefined
+              }
+            >
+              Manage Leave
+            </NavLink>
           )}
         </div>
       </div>
 
       <div className="topNavRight">
+        <div className="topNavRoleRow">
+          <div className="badge badge--role topNavRole">Role: {user?.role}</div>
+          <ThemeToggle />
+        </div>
         <button
           className="secondary topNavLogoutDesktop"
           onClick={handleLogout}

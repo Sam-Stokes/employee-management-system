@@ -51,7 +51,11 @@ export const EmployeeProfilePage = () => {
       <TopNav />
 
       <div className="container container--stack12">
-        {isLoading && <div className="card">Loading…</div>}
+        {isLoading && (
+          <div className="card">
+            <div className="loadingState">Loading employee…</div>
+          </div>
+        )}
         {error && <div className="error">{error}</div>}
 
         {employee && (

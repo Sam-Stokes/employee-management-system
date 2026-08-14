@@ -72,7 +72,7 @@ export const LeaveManagementPage = () => {
           {success && <div className="success">{success}</div>}
 
           {isLoading ? (
-            <div>Loading…</div>
+            <div className="loadingState">Loading leave requests…</div>
           ) : (
             <table className="table">
               <thead>
@@ -85,52 +85,60 @@ export const LeaveManagementPage = () => {
                 </tr>
               </thead>
               <tbody>
-                {leaves.map((l: Leave) => (
-                  <tr key={l._id}>
-                    <td data-label="Employee">
-                      {l.employeeId
-                        ? `${l.employeeId.firstName} ${l.employeeId.lastName}`
-                        : "Unknown employee"}
-                      {l.employeeId && (
-                        <div className="mutedText text12">
-                          {l.employeeId.department}
-                        </div>
-                      )}
-                    </td>
-                    <td data-label="Dates">
-                      {l.startDate.slice(0, 10)} → {l.endDate.slice(0, 10)}
-                    </td>
-                    <td data-label="Reason">{l.reason}</td>
-                    <td data-label="Status">
-                      <span className={statusBadgeClass(l.status)}>
-                        {statusLabel(l.status)}
-                      </span>
-                    </td>
-                    <td>
-                      {l.status === "pending" && (
-                        <div className="rowActions rowActions--start">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              void decide(l._id, "approved");
-                            }}
-                          >
-                            Approve
-                          </button>
-                          <button
-                            type="button"
-                            className="secondary"
-                            onClick={() => {
-                              void decide(l._id, "rejected");
-                            }}
-                          >
-                            Reject
-                          </button>
-                        </div>
-                      )}
+                {leaves.length === 0 ? (
+                  <tr>
+                    <td colSpan={5} className="emptyState">
+                      No leave requests yet.
                     </td>
                   </tr>
-                ))}
+                ) : (
+                  leaves.map((l: Leave) => (
+                    <tr key={l._id}>
+                      <td data-label="Employee">
+                        {l.employeeId
+                          ? `${l.employeeId.firstName} ${l.employeeId.lastName}`
+                          : "Unknown employee"}
+                        {l.employeeId && (
+                          <div className="mutedText text12">
+                            {l.employeeId.department}
+                          </div>
+                        )}
+                      </td>
+                      <td data-label="Dates">
+                        {l.startDate.slice(0, 10)} → {l.endDate.slice(0, 10)}
+                      </td>
+                      <td data-label="Reason">{l.reason}</td>
+                      <td data-label="Status">
+                        <span className={statusBadgeClass(l.status)}>
+                          {statusLabel(l.status)}
+                        </span>
+                      </td>
+                      <td>
+                        {l.status === "pending" && (
+                          <div className="rowActions rowActions--start">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                void decide(l._id, "approved");
+                              }}
+                            >
+                              Approve
+                            </button>
+                            <button
+                              type="button"
+                              className="secondary"
+                              onClick={() => {
+                                void decide(l._id, "rejected");
+                              }}
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        )}
+                      </td>
+                    </tr>
+                  ))
+                )}
               </tbody>
             </table>
           )}
