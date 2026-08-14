@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
-import { jwtService, type AuthTokenPayload } from "../services/jwtService.js";
+import { jwtService } from "../services/jwtService.js";
 
-export type AuthedRequest = Request & { auth?: AuthTokenPayload };
+export type AuthedRequest = Request;
 
 export const requireAuth = (
   req: AuthedRequest,
@@ -18,6 +18,10 @@ export const requireAuth = (
 
   try {
     const payload = jwtService.verifyAccess(token);
+    if (payload.sessionId !== req.sessionId) {
+      res.status(401).json({ message: "Session mismatch" });
+      return;
+    }
     req.auth = payload;
     next();
   } catch {

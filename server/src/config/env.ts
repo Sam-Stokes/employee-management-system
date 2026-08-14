@@ -41,4 +41,6 @@ export const env = {
   refreshCookieName: stringEnv("REFRESH_COOKIE_NAME", "ems_refresh"),
   port: isProd ? numberEnv("PORT", 0) : numberEnv("PORT", 4001),
   clientOrigin: stringEnv("CLIENT_ORIGIN", "http://localhost:5173"),
+  sessionCookieName: stringEnv("SESSION_COOKIE_NAME", "ems_session"),
+  sessionTtlHours: numberEnv("SESSION_TTL_HOURS", 4),
 };

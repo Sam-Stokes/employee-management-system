@@ -3,6 +3,7 @@ import { z } from "zod";
 import { employeeModel } from "../models/employeeModel.js";
 import type { AuthedRequest } from "../middleware/authMiddleware.js";
 import { activityService } from "../services/activityService.js";
+import { getExpiresAt } from "../utils/sessionTtl.js";
 
 const employeeCreateSchema = z.object({
   firstName: z.string().min(1),
@@ -39,7 +40,10 @@ export const employeeController = {
         return;
       }
 
-      const employee = await employeeModel.findById(employeeId);
+      const employee = await employeeModel.findOne({
+        _id: employeeId,
+        sessionId: req.sessionId,
+      });
       if (!employee) {
         res.status(404).json({ message: "Employee not found" });
         return;
@@ -49,7 +53,9 @@ export const employeeController = {
       return;
     }
 
-    const employees = await employeeModel.find().sort({ createdAt: -1 });
+    const employees = await employeeModel
+      .find({ sessionId: req.sessionId })
+      .sort({ createdAt: -1 });
     res.json(employees);
   },
 
@@ -74,7 +80,7 @@ export const employeeController = {
     const department = parsed.data.department?.trim();
     const status = parsed.data.status;
 
-    const filter: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = { sessionId: req.sessionId };
 
     if (q) {
       filter.$or = [
@@ -118,7 +124,10 @@ export const employeeController = {
       }
     }
 
-    const employee = await employeeModel.findById(requestedId);
+    const employee = await employeeModel.findOne({
+      _id: requestedId,
+      sessionId: req.sessionId,
+    });
     if (!employee) {
       res.status(404).json({ message: "Employee not found" });
       return;
@@ -138,6 +147,8 @@ export const employeeController = {
 
     const data: Record<string, unknown> = {
       ...parsed.data,
+      sessionId: req.sessionId,
+      expiresAt: getExpiresAt(),
       email: parsed.data.email.toLowerCase(),
       startDate: new Date(parsed.data.startDate),
     };
@@ -156,6 +167,7 @@ export const employeeController = {
 
     await activityService.log({
       auth: req.auth!,
+      sessionId: req.sessionId,
       action: "employee_created",
       targetType: "employee",
       targetId: String(employee._id),
@@ -171,7 +183,10 @@ export const employeeController = {
   },
 
   update: async (req: AuthedRequest, res: Response) => {
-    const before = await employeeModel.findById(req.params.id);
+    const before = await employeeModel.findOne({
+      _id: req.params.id,
+      sessionId: req.sessionId,
+    });
 
     const parsed = employeeUpdateSchema.safeParse(req.body);
     if (!parsed.success) {
@@ -199,8 +214,8 @@ export const employeeController = {
       update.isActive = false;
     }
 
-    const employee = await employeeModel.findByIdAndUpdate(
-      req.params.id,
+    const employee = await employeeModel.findOneAndUpdate(
+      { _id: req.params.id, sessionId: req.sessionId },
       update,
       { new: true },
     );
@@ -214,6 +229,7 @@ export const employeeController = {
     if (beforeStatus && beforeStatus !== afterStatus) {
       await activityService.log({
         auth: req.auth!,
+        sessionId: req.sessionId,
         action:
           afterStatus === "terminated"
             ? "employee_terminated"
@@ -234,7 +250,10 @@ export const employeeController = {
   },
 
   remove: async (req: AuthedRequest, res: Response) => {
-    const employee = await employeeModel.findByIdAndDelete(req.params.id);
+    const employee = await employeeModel.findOneAndDelete({
+      _id: req.params.id,
+      sessionId: req.sessionId,
+    });
     if (!employee) {
       res.status(404).json({ message: "Employee not found" });
       return;

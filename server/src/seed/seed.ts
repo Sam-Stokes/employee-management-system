@@ -1,21 +1,17 @@
+import crypto from "node:crypto";
 import { connectDb } from "../config/db.js";
 import { employeeModel } from "../models/employeeModel.js";
 import { leaveModel } from "../models/leaveModel.js";
 import { userModel } from "../models/userModel.js";
 import { passwordService } from "../services/passwordService.js";
+import { getExpiresAt } from "../utils/sessionTtl.js";
 import type { EmployeeDocument } from "../models/employeeModel.js";
 
-const seed = async () => {
-  await connectDb();
-
-  await Promise.all([
-    userModel.deleteMany({}),
-    employeeModel.deleteMany({}),
-    leaveModel.deleteMany({}),
-  ]);
-
+export const seedSession = async (sessionId: string, expiresAt: Date) => {
   const employees = await employeeModel.insertMany([
     {
+      sessionId,
+      expiresAt,
       firstName: "Emily",
       lastName: "Stone",
       email: "employee1@ems.dev",
@@ -26,6 +22,8 @@ const seed = async () => {
       isActive: true,
     },
     {
+      sessionId,
+      expiresAt,
       firstName: "Noah",
       lastName: "Park",
       email: "employee2@ems.dev",
@@ -36,6 +34,8 @@ const seed = async () => {
       isActive: true,
     },
     {
+      sessionId,
+      expiresAt,
       firstName: "Mia",
       lastName: "Reed",
       email: "employee3@ems.dev",
@@ -50,11 +50,15 @@ const seed = async () => {
   const passwordHash = await passwordService.hash("Password123!");
 
   const admin = await userModel.create({
+    sessionId,
+    expiresAt,
     email: "admin@ems.dev",
     passwordHash,
     role: "admin",
   });
   const hr = await userModel.create({
+    sessionId,
+    expiresAt,
     email: "hr@ems.dev",
     passwordHash,
     role: "hr",
@@ -62,6 +66,8 @@ const seed = async () => {
 
   const employeeUsers = await userModel.insertMany(
     employees.map((e: EmployeeDocument) => ({
+      sessionId,
+      expiresAt,
       email: e.email,
       passwordHash,
       role: "employee",
@@ -71,6 +77,8 @@ const seed = async () => {
 
   await leaveModel.insertMany([
     {
+      sessionId,
+      expiresAt,
       employeeId: employees[0]!._id,
       requestedByUserId: employeeUsers[0]!._id,
       startDate: new Date("2026-06-15"),
@@ -79,6 +87,8 @@ const seed = async () => {
       status: "pending",
     },
     {
+      sessionId,
+      expiresAt,
       employeeId: employees[1]!._id,
       requestedByUserId: employeeUsers[1]!._id,
       startDate: new Date("2026-06-05"),
@@ -89,6 +99,8 @@ const seed = async () => {
       decisionAt: new Date("2026-06-01"),
     },
     {
+      sessionId,
+      expiresAt,
       employeeId: employees[2]!._id,
       requestedByUserId: employeeUsers[2]!._id,
       startDate: new Date("2026-05-20"),
@@ -99,16 +111,27 @@ const seed = async () => {
       decisionAt: new Date("2026-05-10"),
     },
   ]);
-
-  console.log("Seed complete");
-  console.log("Admin: admin@ems.dev / Password123!");
-  console.log("HR: hr@ems.dev / Password123!");
-  console.log("Employee: employee1@ems.dev / Password123!");
-
-  process.exit(0);
 };
 
-seed().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+const isMain = import.meta.url === `file://${process.argv[1]}`;
+
+if (isMain) {
+  const run = async () => {
+    await connectDb();
+    const sessionId = crypto.randomUUID();
+    await seedSession(sessionId, getExpiresAt());
+
+    console.log("Seed complete");
+    console.log("Session ID:", sessionId);
+    console.log("Admin: admin@ems.dev / Password123!");
+    console.log("HR: hr@ems.dev / Password123!");
+    console.log("Employee: employee1@ems.dev / Password123!");
+
+    process.exit(0);
+  };
+
+  run().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}
