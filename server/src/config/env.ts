@@ -31,16 +31,22 @@ const stringEnv = (key: string, fallback: string) => {
   return fallback;
 };
 
+// Like stringEnv, but the fallback is always a safe, non-secret default —
+// never required just because NODE_ENV=production.
+const optionalStringEnv = (key: string, fallback: string) => {
+  return getEnv(key) || fallback;
+};
+
 export const env = {
   nodeEnv,
   mongoDbUri: stringEnv("MONGODB_URI", "mongodb://127.0.0.1:27017/ems"),
   jwtSecret: stringEnv("JWT_SECRET", "change_me"),
   refreshJwtSecret: stringEnv("REFRESH_JWT_SECRET", "change_me_refresh"),
-  accessTokenExpiresIn: stringEnv("ACCESS_TOKEN_EXPIRES_IN", "15m"),
-  refreshTokenExpiresIn: stringEnv("REFRESH_TOKEN_EXPIRES_IN", "7d"),
-  refreshCookieName: stringEnv("REFRESH_COOKIE_NAME", "ems_refresh"),
+  accessTokenExpiresIn: optionalStringEnv("ACCESS_TOKEN_EXPIRES_IN", "15m"),
+  refreshTokenExpiresIn: optionalStringEnv("REFRESH_TOKEN_EXPIRES_IN", "7d"),
+  refreshCookieName: optionalStringEnv("REFRESH_COOKIE_NAME", "ems_refresh"),
   port: isProd ? numberEnv("PORT", 0) : numberEnv("PORT", 4001),
   clientOrigin: stringEnv("CLIENT_ORIGIN", "http://localhost:5173"),
-  sessionCookieName: stringEnv("SESSION_COOKIE_NAME", "ems_session"),
+  sessionCookieName: optionalStringEnv("SESSION_COOKIE_NAME", "ems_session"),
   sessionTtlHours: numberEnv("SESSION_TTL_HOURS", 4),
 };
